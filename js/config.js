@@ -5,7 +5,7 @@
 window.WAYPIN_UEQ_CONFIG = {
   // Google Apps Script web-app URL (ends in /exec). Leave empty to keep answers
   // only on this device (export them from ?admin=1).
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbyv6tYNxwQZHBCD5I9xdpE1qK2Ww5MxVKB0nDkqkFkSmHMsnJPrrkMaIsoElnFRJ4E79g/exec',
 
   // Must match TOKEN in backend/Code.gs. Keeps random bots out of your sheet.
   token: 'waypin-ueq-2026',
