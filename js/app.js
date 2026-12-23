@@ -12,6 +12,19 @@
   /* ---------- Copy (brand voice: brief, specific, calm; sentence case) ---------- */
   const T = {
     en: {
+      homeTitle: 'Help us test Waypin',
+      homeLead: 'Waypin turns places you find on social media into trip plans. You’ll try a working prototype on your phone, then tell us how it felt.',
+      step1: 'Open the prototype', step1Text: 'Pick the version that matches your phone.',
+      desktopHint: 'You’re on a computer. For the real feel, open this page on your phone.',
+      protoIos: 'iPhone', protoIosDesc: 'iOS design', protoAndroid: 'Android', protoAndroidDesc: 'Material Design, Pixel 9 size',
+      yourPhone: ', matches this phone', newTab: '(opens in a new tab)',
+      tipText: 'It runs full screen in the free Figma app, which needs a Figma account.',
+      storeIos: 'Get it on the App Store', or: ' or ', storeAndroid: 'Google Play',
+      tipBrowser: 'No account? Your phone’s browser works too.',
+      step2: 'Do three short tasks', step2Text: 'The prototype explains each task and tells you when it’s done. Use it as you would a real app, and say what you’re thinking as you go. We’re testing the app, not you.',
+      step3: 'Tell us how it felt', step3Text: 'The prototype’s last screen brings you back here for a questionnaire. It takes about 3 minutes.',
+      goQuestionnaire: 'Open the questionnaire now', backHome: 'Back to the start',
+      titleHome: 'Waypin · Usability test', titleUeq: 'Waypin · How did it feel?',
       skip: 'Skip to content', eyebrow: 'Waypin usability test', welcomeTitle: 'How did Waypin feel?',
       welcomeLead: 'You’ll see <strong>{n}</strong> pairs of opposite words. For each pair, pick the circle closest to how the prototype felt to you.',
       fact1Full: 'About 3 minutes', fact1Short: 'About 1 minute', fact2: 'Go with your first impression', fact3: 'No right or wrong answers',
@@ -32,6 +45,19 @@
       helpShow: 'What do these words mean?', helpHide: 'Hide meanings',
     },
     es: {
+      homeTitle: 'Ayúdanos a probar Waypin',
+      homeLead: 'Waypin convierte los sitios que encuentras en redes sociales en planes de viaje. Probarás un prototipo en tu móvil y después nos contarás qué te ha parecido.',
+      step1: 'Abre el prototipo', step1Text: 'Elige la versión de tu móvil.',
+      desktopHint: 'Estás en un ordenador. Para que se sienta real, abre esta página en tu móvil.',
+      protoIos: 'iPhone', protoIosDesc: 'Diseño de iOS', protoAndroid: 'Android', protoAndroidDesc: 'Material Design, tamaño Pixel 9',
+      yourPhone: ', como tu móvil', newTab: '(se abre en una pestaña nueva)',
+      tipText: 'Se ve a pantalla completa en la app gratuita de Figma, que necesita una cuenta de Figma.',
+      storeIos: 'Descárgala en la App Store', or: ' o en ', storeAndroid: 'Google Play',
+      tipBrowser: '¿Sin cuenta? El navegador del móvil también sirve.',
+      step2: 'Haz tres tareas cortas', step2Text: 'El prototipo te explica cada tarea y te avisa cuando la terminas. Úsalo como una app real y di en voz alta lo que piensas. Probamos la app, no a ti.',
+      step3: 'Cuéntanos qué te ha parecido', step3Text: 'La última pantalla del prototipo te trae de vuelta aquí para responder un cuestionario. Son unos 3 minutos.',
+      goQuestionnaire: 'Abrir el cuestionario ahora', backHome: 'Volver al inicio',
+      titleHome: 'Waypin · Prueba de usabilidad', titleUeq: 'Waypin · ¿Qué te ha parecido?',
       skip: 'Saltar al contenido', eyebrow: 'Prueba de usabilidad de Waypin', welcomeTitle: '¿Qué te ha parecido Waypin?',
       welcomeLead: 'Verás <strong>{n}</strong> pares de palabras opuestas. En cada par, elige el círculo más cercano a lo que te ha transmitido el prototipo.',
       fact1Full: 'Unos 3 minutos', fact1Short: 'Un minuto', fact2: 'Responde con tu primera impresión', fact3: 'No hay respuestas correctas ni incorrectas',
@@ -56,13 +82,15 @@
 
   /* ---------- State ---------- */
   const pick = (v, list, d) => (list.includes(v) ? v : d);
+  const ueqParams = ['platform', 'v', 'version', 'p', 'start'].some((k) => params.has(k));
+  const startScreen = () => (ueqParams ? 'welcome' : 'home');
   const fresh = () => ({
     id: uuid(),
     version: pick(params.get('v') || params.get('version'), ['full', 'short'], CFG.defaultVersion),
     lang: pick(params.get('lang'), ['en', 'es'], CFG.defaultLanguage),
     platform: pick(params.get('platform'), ['ios', 'android'], ''),
     participant: (params.get('p') || '').slice(0, 24),
-    answers: {}, times: {}, changes: 0, index: 0, startedAt: null, shownAt: null, comment: '', screen: 'welcome',
+    answers: {}, times: {}, changes: 0, index: 0, startedAt: null, shownAt: null, comment: '', screen: startScreen(),
   });
   let S = loadSession() || fresh();
   const items = () => (S.version === 'short' ? UEQ.short : UEQ.full);
@@ -103,8 +131,30 @@
     $('[data-i18n-html="welcomeLead"]').innerHTML = fmt(t('welcomeLead'), { n });
     $('[data-i18n="fact1"]').textContent = S.version === 'short' ? t('fact1Short') : t('fact1Full');
     $$('.lang__btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
-    document.title = S.lang === 'es' ? 'Waypin · ¿Qué te ha parecido?' : 'Waypin · How did it feel?';
+    setTitle();
     if (S.screen === 'question') renderQuestion(false);
+  }
+
+  function setTitle() { document.title = S.screen === 'home' ? t('titleHome') : t('titleUeq'); }
+
+  /* ---------- Start page ---------- */
+  const device = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios' : /Android/i.test(navigator.userAgent) ? 'android' : '';
+  function initHome() {
+    const protos = CFG.prototypes || {}; const stores = CFG.figmaApp || {};
+    for (const k of ['ios', 'android']) {
+      const row = $(`#proto-${k}`); const store = $(`#store-${k}`);
+      if (protos[k]) row.href = protos[k]; else row.hidden = true;
+      if (stores[k]) store.href = stores[k]; else store.hidden = true;
+      if (device === k) { row.classList.add('is-mine'); row.querySelector('.choice__mine').hidden = false; }
+    }
+    if (device) {
+      // Show only this phone's store, and list its version first.
+      $(`#store-${device === 'ios' ? 'android' : 'ios'}`).hidden = true;
+      $('.stores__or').hidden = true;
+      const mine = $(`#proto-${device}`); mine.parentNode.prepend(mine);
+    } else $('#device-hint').hidden = false;
+    $('#go-questionnaire').addEventListener('click', () => show('welcome'));
+    $('#back-home').addEventListener('click', () => show('home'));
   }
 
   /* ---------- Screens ---------- */
@@ -112,12 +162,14 @@
     S.screen = name; saveSession();
     el.screens.forEach((s) => { const on = s.dataset.screen === name; s.hidden = !on; s.classList.toggle('is-in', on); });
     const brand = name === 'welcome' || name === 'done';
+    setTitle();
     document.body.classList.toggle('is-brand', brand);
     document.querySelector('meta[name="theme-color"]').content = brand ? '#3D47A1' : '#F7F7F7';
+    if (name === 'home') { const st = $('.stops'); st.classList.remove('is-drawn'); void st.offsetWidth; st.classList.add('is-drawn'); }
     if (brand) { el.ribbons.classList.remove('is-redraw'); void el.ribbons.offsetWidth; el.ribbons.classList.add('is-redraw'); }
     window.scrollTo(0, 0);
     if (focus) {
-      const target = { welcome: '#welcome-title', question: '#q-count', comment: '#comment-title', done: '#done-title', admin: '#admin-title' }[name];
+      const target = { home: '#home-title', welcome: '#welcome-title', question: '#q-count', comment: '#comment-title', done: '#done-title', admin: '#admin-title' }[name];
       const node = target && $(target); if (node) requestAnimationFrame(() => node.focus({ preventScroll: true }));
     }
   }
@@ -358,7 +410,7 @@
       S = Object.assign(fresh(), keep);
       el.setup.reset(); el.participant.value = ''; el.consent.checked = false;
       if (keep.platform) { const r = $(`input[name="platform"][value="${keep.platform}"]`); if (r) r.checked = true; }
-      saveSession(); applyLanguage(); show('welcome');
+      saveSession(); applyLanguage(); show(startScreen());
     });
   }
 
@@ -402,12 +454,12 @@
 
   /* ---------- Boot ---------- */
   function boot() {
-    initWelcome(); initQuestions(); initComment(); initDone();
+    initHome(); initWelcome(); initQuestions(); initComment(); initDone();
     applyLanguage();
     if (params.has('admin')) { initAdmin(); show('admin'); return; }
     if (S.screen === 'question' && S.platform) { show('question', { focus: false }); renderQuestion(false); focusScale(); }
     else if (S.screen === 'comment') { el.comment.value = S.comment || ''; show('comment'); }
-    else show('welcome', { focus: false });
+    else show(S.screen === 'welcome' ? 'welcome' : 'home', { focus: false });
     syncPending();
     window.addEventListener('online', syncPending);
   }
