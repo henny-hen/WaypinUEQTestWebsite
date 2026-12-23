@@ -29,6 +29,7 @@
       restart: 'Start again for the next person', announceQ: 'Question {i} of {n}. {l} or {r}.',
       opt: ['1 of 7, very {l}', '2 of 7, {l}', '3 of 7, slightly {l}', '4 of 7, neither {l} nor {r}', '5 of 7, slightly {r}', '6 of 7, {r}', '7 of 7, very {r}'],
       chosen: 'Chosen: {v}',
+      helpShow: 'What do these words mean?', helpHide: 'Hide meanings',
     },
     es: {
       skip: 'Saltar al contenido', eyebrow: 'Prueba de usabilidad de Waypin', welcomeTitle: '¿Qué te ha parecido Waypin?',
@@ -48,6 +49,7 @@
       restart: 'Empezar de nuevo para la siguiente persona', announceQ: 'Pregunta {i} de {n}. {l} o {r}.',
       opt: ['1 de 7, muy {l}', '2 de 7, {l}', '3 de 7, algo {l}', '4 de 7, ni {l} ni {r}', '5 de 7, algo {r}', '6 de 7, {r}', '7 de 7, muy {r}'],
       chosen: 'Elegido: {v}',
+      helpShow: '¿Qué significan estas palabras?', helpHide: 'Ocultar significados',
     },
   };
   const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ''));
@@ -75,6 +77,8 @@
     card: $('#q-card'), scale: $('#q-scale'), left: $('#q-left'), right: $('#q-right'), legendTerms: $('#q-legend-terms'),
     qIndex: $('#q-index'), qTotal: $('#q-total'), qCount: $('#q-count'), progress: $('#progress'), progressRect: $('#progress-rect'),
     back: $('#q-back'), next: $('#q-next'), commentForm: $('#comment-form'), comment: $('#comment'), commentBack: $('#comment-back'),
+    helpToggle: $('#q-help-toggle'), helpLabel: $('#q-help-label'), help: $('#q-help'),
+    helpLT: $('#q-help-lt'), helpLD: $('#q-help-ld'), helpRT: $('#q-help-rt'), helpRD: $('#q-help-rd'),
     status: $('#save-status'), statusText: $('#save-status-text'), results: $('#results'), bars: $('#bars'), retry: $('#retry'), restart: $('#restart'),
   };
 
@@ -151,6 +155,7 @@
       el.qIndex.textContent = S.index + 1; el.qTotal.textContent = n;
       el.left.textContent = l; el.right.textContent = r;
       el.legendTerms.textContent = `${l} – ${r}`;
+      renderHelp(item, l, r);
       el.scale.innerHTML = '';
       for (let v = 1; v <= 7; v++) {
         const id = `q${item.n}-v${v}`;
@@ -178,6 +183,23 @@
         setTimeout(() => { el.card.classList.remove('is-entering', 'is-back'); resolve(); }, 360);
       }, 190);
     });
+  }
+
+  let helpOpen = false;
+  function meaning(item, side) {
+    const key = item.en[side]; const g = (window.UEQ_GLOSSARY || {})[key];
+    return g ? (g[S.lang] || g.en) : '';
+  }
+  function renderHelp(item, l, r) {
+    el.helpLT.textContent = l; el.helpLD.textContent = meaning(item, 0);
+    el.helpRT.textContent = r; el.helpRD.textContent = meaning(item, 1);
+    setHelp(helpOpen);
+  }
+  function setHelp(open) {
+    helpOpen = open;
+    el.help.hidden = !open;
+    el.helpToggle.setAttribute('aria-expanded', String(open));
+    el.helpLabel.textContent = open ? t('helpHide') : t('helpShow');
   }
 
   function focusScale() {
@@ -221,6 +243,7 @@
       if (e.target.name && e.target.type === 'radio') { choose(Number(e.target.value), pointerPick); pointerPick = false; }
     });
     el.scale.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !el.next.disabled) { e.preventDefault(); goNext(); } });
+    el.helpToggle.addEventListener('click', () => { setHelp(!helpOpen); });
     el.next.addEventListener('click', goNext);
     el.back.addEventListener('click', goBack);
     el.card.addEventListener('submit', (e) => { e.preventDefault(); goNext(); });
