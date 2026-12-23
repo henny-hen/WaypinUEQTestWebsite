@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3D47A1">
+  <meta name="description" content="Tell us how the Waypin prototype felt. 26 quick word pairs, about 3 minutes.">
+  <meta name="robots" content="noindex">
+  <title>Waypin · How did it feel?</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- Brand ribbons (decorative). Order: red, pink, orange · green, sky, violet. -->
+  <div class="ribbons" aria-hidden="true">
+    <svg class="ribbon ribbon--left" viewBox="0 0 320 1000" preserveAspectRatio="xMinYMid slice" focusable="false">
+      <path class="seg" pathLength="1" style="--c:var(--route-red);--d:0s" d="M-40 70 C 110 50 230 120 200 270"/>
+      <path class="seg" pathLength="1" style="--c:var(--route-pink);--d:.35s" d="M200 270 C 175 400 30 420 60 560"/>
+      <path class="seg" pathLength="1" style="--c:var(--route-orange);--d:.7s" d="M60 560 C 90 700 250 720 230 880 C 222 940 190 990 170 1040"/>
+    </svg>
+    <svg class="ribbon ribbon--right" viewBox="0 0 320 1000" preserveAspectRatio="xMaxYMid slice" focusable="false">
+      <path class="seg" pathLength="1" style="--c:var(--route-green);--d:.15s" d="M360 150 C 200 140 80 230 120 380"/>
+      <path class="seg" pathLength="1" style="--c:var(--route-sky);--d:.5s" d="M120 380 C 160 520 300 540 280 690"/>
+      <path class="seg" pathLength="1" style="--c:var(--route-violet);--d:.85s" d="M280 690 C 262 810 140 850 160 1040"/>
+    </svg>
+  </div>
+
+  <main id="main" class="app" tabindex="-1">
+
+    <!-- 1 · Welcome -->
+    <section class="screen screen--brand" id="screen-welcome" data-screen="welcome" aria-labelledby="welcome-title">
+      <div class="brand-top">
+        <img class="logo logo--hero" src="assets/logo.svg" alt="Waypin" width="72" height="74">
+        <div class="lang" role="group" aria-label="Language / Idioma">
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang__btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow" data-i18n="eyebrow">Waypin usability test</p>
+        <h1 id="welcome-title" class="title" tabindex="-1" data-i18n="welcomeTitle">How did Waypin feel?</h1>
+        <p class="lead" data-i18n-html="welcomeLead">You’ll see <strong data-count>26</strong> pairs of opposite words. For each pair, pick the circle closest to how the prototype felt to you.</p>
+        <ul class="facts">
+          <li><span class="facts__dot" style="--c:var(--route-pink)"></span><span data-i18n="fact1">About 3 minutes</span></li>
+          <li><span class="facts__dot" style="--c:var(--route-green)"></span><span data-i18n="fact2">Go with your first impression</span></li>
+          <li><span class="facts__dot" style="--c:var(--route-sky)"></span><span data-i18n="fact3">No right or wrong answers</span></li>
+        </ul>
+
+        <form class="setup" id="setup-form" novalidate>
+          <fieldset class="field" id="platform-field">
+            <legend class="field__label" data-i18n="platformLabel">Which version did you try?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="platform" value="ios" required><span data-i18n="ios">iPhone (iOS)</span></label>
+              <label class="chip"><input type="radio" name="platform" value="android"><span data-i18n="android">Android (Pixel)</span></label>
+            </div>
+            <p class="field__error" id="platform-error" hidden data-i18n="platformError">Choose the version you tried.</p>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="participant" data-i18n="participantLabel">Participant code <span class="optional">(optional)</span></label>
+            <input class="input" id="participant" name="participant" type="text" inputmode="text" autocomplete="off" maxlength="24" placeholder="P01" aria-describedby="participant-hint">
+            <p class="field__hint" id="participant-hint" data-i18n="participantHint">Your moderator will tell you if you have one.</p>
+          </div>
+
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+              <span data-i18n="consent">I agree that my answers are stored anonymously and used only for this study.</span>
+            </label>
+            <p class="field__error" id="consent-error" hidden data-i18n="consentError">Tick the box to continue.</p>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block" data-i18n="start">Start</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2 · Questions -->
+    <section class="screen screen--paper" id="screen-question" data-screen="question" aria-labelledby="q-count" hidden>
+      <header class="topbar">
+        <img class="logo logo--small" src="assets/logo.svg" alt="" width="28" height="29">
+        <p class="topbar__count" id="q-count" tabindex="-1"><span data-i18n="question">Question</span> <span id="q-index">1</span> <span data-i18n="of">of</span> <span id="q-total">26</span></p>
+        <span class="topbar__spacer"></span>
+      </header>
+
+      <!-- Progress drawn as a route that fills in as you answer -->
+      <div class="progress" role="progressbar" aria-valuemin="0" id="progress" aria-labelledby="q-count">
+        <svg viewBox="0 0 600 36" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="progress-clip"><rect id="progress-rect" x="0" y="0" width="600" height="36"/></clipPath>
+          </defs>
+          <path class="progress__track" d="M4 18 C 33 0 67 0 100 18 C 133 36 167 36 200 18 C 233 0 267 0 300 18 C 333 36 367 36 400 18 C 433 0 467 0 500 18 C 533 36 567 36 596 18"/>
+          <g clip-path="url(#progress-clip)">
+            <path class="progress__seg" style="--c:var(--route-red)" d="M4 18 C 33 0 67 0 100 18"/>
+            <path class="progress__seg" style="--c:var(--route-pink)" d="M100 18 C 133 36 167 36 200 18"/>
+            <path class="progress__seg" style="--c:var(--route-orange)" d="M200 18 C 233 0 267 0 300 18"/>
+            <path class="progress__seg" style="--c:var(--route-green)" d="M300 18 C 333 36 367 36 400 18"/>
+            <path class="progress__seg" style="--c:var(--route-sky)" d="M400 18 C 433 0 467 0 500 18"/>
+            <path class="progress__seg" style="--c:var(--route-violet)" d="M500 18 C 533 36 567 36 596 18"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stage">
+        <form class="card" id="q-card" novalidate>
+          <fieldset class="pair" id="q-fieldset" aria-describedby="q-instructions">
+            <legend class="pair__legend">
+              <span class="pair__prompt" data-i18n="prompt">Waypin felt…</span>
+              <span class="visually-hidden" id="q-legend-terms"></span>
+            </legend>
+            <p class="visually-hidden" id="q-instructions" data-i18n="instructions">Choose one of seven circles. Circle 1 is closest to the word on the left, circle 7 to the word on the right, circle 4 is in the middle. You can also press the keys 1 to 7.</p>
+            <div class="pair__terms" aria-hidden="true">
+              <span class="term term--left" id="q-left"></span>
+              <span class="term term--right" id="q-right"></span>
+            </div>
+            <div class="scale" id="q-scale"><!-- 7 radios rendered by app.js --></div>
+          </fieldset>
+        </form>
+      </div>
+
+      <nav class="actions" aria-label="Questionnaire">
+        <button type="button" class="btn btn--ghost" id="q-back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg><span data-i18n="back">Back</span></button>
+        <button type="button" class="btn btn--primary" id="q-next" disabled><span data-i18n="next">Next</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z"/></svg></button>
+      </nav>
+    </section>
+
+    <!-- 3 · Comment -->
+    <section class="screen screen--paper" id="screen-comment" data-screen="comment" aria-labelledby="comment-title" hidden>
+      <header class="topbar">
+        <img class="logo logo--small" src="assets/logo.svg" alt="" width="28" height="29">
+        <p class="topbar__count" data-i18n="almost">Almost done</p>
+        <span class="topbar__spacer"></span>
+      </header>
+      <div class="stage">
+        <form class="card card--form" id="comment-form" novalidate>
+          <h2 class="title title--sm" id="comment-title" tabindex="-1" data-i18n="commentTitle">Anything else you’d like to tell us?</h2>
+          <label class="field__label" for="comment" data-i18n="commentLabel">Your comment <span class="optional">(optional)</span></label>
+          <textarea class="input input--area" id="comment" name="comment" rows="5" maxlength="1500" data-i18n-placeholder="commentPlaceholder" placeholder="What did you like, and what got in your way?"></textarea>
+          <div class="actions actions--inline">
+            <button type="button" class="btn btn--ghost" id="comment-back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg><span data-i18n="back">Back</span></button>
+            <button type="submit" class="btn btn--primary" data-i18n="send">Send answers</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4 · Done -->
+    <section class="screen screen--brand" id="screen-done" data-screen="done" aria-labelledby="done-title" hidden>
+      <div class="brand-top">
+        <img class="logo logo--hero" src="assets/logo.svg" alt="Waypin" width="72" height="74">
+      </div>
+      <div class="panel">
+        <div class="status" id="save-status" role="status" aria-live="polite">
+          <span class="status__pin" aria-hidden="true"></span>
+          <span id="save-status-text" data-i18n="saving">Saving your answers…</span>
+        </div>
+        <h2 class="title" id="done-title" tabindex="-1" data-i18n="doneTitle">Thank you</h2>
+        <p class="lead" id="done-lead" data-i18n="doneLead">Your answers help us make Waypin easier and more enjoyable to use.</p>
+
+        <section class="results" id="results" aria-labelledby="results-title" hidden>
+          <h3 class="results__title" id="results-title" data-i18n="resultsTitle">How Waypin felt to you</h3>
+          <p class="results__hint" data-i18n="resultsHint">From −3 to +3. Above 0 means positive.</p>
+          <ul class="bars" id="bars"></ul>
+        </section>
+
+        <div class="done-actions">
+          <button type="button" class="btn btn--primary" id="retry" hidden data-i18n="retry">Try sending again</button>
+          <button type="button" class="btn btn--ghost" id="restart" data-i18n="restart">Start again for the next person</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin (?admin=1) -->
+    <section class="screen screen--paper" id="screen-admin" data-screen="admin" aria-labelledby="admin-title" hidden>
+      <div class="stage stage--wide">
+        <div class="card card--form">
+          <h1 class="title title--sm" id="admin-title" tabindex="-1">Responses on this device</h1>
+          <p class="lead lead--sm">Every response is kept here as a backup, even after it reaches your Google Sheet. Pending ones are sent again automatically when the device is online.</p>
+          <p class="admin__summary" id="admin-summary" role="status"></p>
+          <div class="admin__buttons">
+            <button type="button" class="btn btn--primary" id="admin-export">Download CSV</button>
+            <button type="button" class="btn btn--ghost" id="admin-sync">Send pending now</button>
+            <button type="button" class="btn btn--ghost btn--danger" id="admin-clear">Delete local copies</button>
+          </div>
+          <div class="table-wrap" tabindex="0" aria-label="Responses table">
+            <table class="table" id="admin-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="visually-hidden" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/items.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
