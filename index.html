@@ -120,6 +120,16 @@
             </div>
             <div class="scale" id="q-scale"><!-- 7 radios rendered by app.js --></div>
           </fieldset>
+          <div class="help">
+            <button type="button" class="help__toggle" id="q-help-toggle" aria-expanded="false" aria-controls="q-help">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17h2v-6h-2v6Zm1-8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm0 13a10 10 0 1 1 0-20 10 10 0 0 1 0 20Zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/></svg>
+              <span id="q-help-label" data-i18n="helpShow">What do these words mean?</span>
+            </button>
+            <dl class="help__list" id="q-help" hidden>
+              <div class="help__item help__item--left"><dt id="q-help-lt"></dt><dd id="q-help-ld"></dd></div>
+              <div class="help__item help__item--right"><dt id="q-help-rt"></dt><dd id="q-help-rd"></dd></div>
+            </dl>
+          </div>
         </form>
       </div>
 
@@ -199,6 +209,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/items.js"></script>
+  <script src="js/glossary.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
